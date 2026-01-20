@@ -1,0 +1,27 @@
+[Unit]
+Description=Framework LED Matrix CPU Monitor
+Documentation=https://github.com/FrameworkComputer/
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/home/linuxbrew/.linuxbrew/bin/uv run cpu_monitor.py
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=cpu-monitor
+
+# Set working directory
+WorkingDirectory=/home/rmeyer/dev/framework
+
+# Environment
+Environment="PATH=/home/linuxbrew/.linuxbrew/bin:/usr/local/bin:/usr/bin"
+Environment="PYTHONPATH=/home/rmeyer/dev/framework"
+
+# Resource limits
+CPUQuota=50%
+MemoryLimit=128M
+
+[Install]
+WantedBy=default.target
